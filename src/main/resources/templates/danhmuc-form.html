@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{danhmuc.form.title}">Danh mục</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(to right, #f8f9fa, #ffffff);
+        }
+
+        h1 {
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .btn-home {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        .btn-home:hover {
+            background-color: #5a6268;
+            color: white;
+        }
+
+        .card {
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 th:if="${danhMuc.id == null}" class="text-primary" th:text="#{danhmuc.form.add.title}">Thêm danh
+                mục</h1>
+            <h1 th:if="${danhMuc.id != null}" class="text-primary" th:text="#{danhmuc.form.edit.title}">Sửa danh
+                mục</h1>
+        </div>
+        <a href="/home" class="btn btn-home">🏠 Home</a>
+    </div>
+
+    <!-- Form thêm/sửa danh mục -->
+    <div class="card shadow">
+        <div class="card-body">
+            <form th:action="@{/danh-muc/luu}" th:object="${danhMuc}" method="post" class="row g-3">
+                <input type="hidden" th:field="*{id}"/>
+
+                <div class="col-md-6">
+                    <label class="form-label" th:text="#{danhmuc.form.ma}">Mã danh mục</label>
+                    <input type="text" class="form-control" th:field="*{maDanhMuc}"/>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label" th:text="#{danhmuc.form.ten}">Tên danh mục</label>
+                    <input type="text" class="form-control" th:field="*{tenDanhMuc}"/>
+                </div>
+
+                <div class="col-md-12">
+                    <label class="form-label" th:text="#{danhmuc.form.moTa}">Mô tả</label>
+                    <input type="text" class="form-control" th:field="*{moTa}"/>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label" th:text="#{danhmuc.form.ngayTao}">Ngày tạo</label>
+                    <input type="text" class="form-control" th:field="*{ngayTao}"/>
+                </div>
+
+                <div class="col-12">
+                    <button type="submit" class="btn btn-success" th:text="#{danhmuc.form.luu}">Lưu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

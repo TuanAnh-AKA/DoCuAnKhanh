@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: sanbandocu
+    env: docker
+    plan: free
+    autoDeploy: true
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: PORT
+        value: 8080

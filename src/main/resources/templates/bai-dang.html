@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{bai-dang.title}"></title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(to right, #f8f9fa, #ffffff);
+        }
+
+        h2 {
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .btn-home {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        .btn-home:hover {
+            background-color: #5a6268;
+            color: white;
+        }
+
+        .card {
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container py-5">
+    <!-- Tiêu đề + nút Home -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-primary" th:text="#{bai-dang.list.title}"></h2>
+        <a href="/home" class="btn btn-home">🏠 Home</a>
+    </div>
+
+
+    <!-- Bảng danh sách bài đăng -->
+    <div class="card shadow mb-5">
+        <div class="card-body">
+            <table class="table table-bordered table-hover align-middle">
+                <thead class="table-dark">
+                <tr>
+                    <th th:text="#{bai-dang.id}"></th>
+                    <th th:text="#{bai-dang.tieuDe}"></th>
+                    <th th:text="#{bai-dang.moTa}"></th>
+                    <th th:text="#{bai-dang.danhMuc}"></th>
+                    <th th:text="#{bai-dang.daDuyet}"></th>
+                    <th th:text="#{bai-dang.hanhDong}"></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="bd : ${dsBaiDang}">
+                    <td th:text="${bd.id}"></td>
+                    <td th:text="${bd.tieuDe}"></td>
+                    <td th:text="${bd.moTa}"></td>
+                    <td th:text="${bd.danhMuc.tenDanhMuc}"></td>
+                    <td>
+                        <span th:if="${bd.daDuyet}" class="badge bg-success">✔</span>
+                        <span th:if="${!bd.daDuyet}" class="badge bg-secondary">✖</span>
+                    </td>
+                    <td>
+                        <a th:href="@{'/bai-dang/xoa/' + ${bd.id}}" class="btn btn-sm btn-danger me-1"
+                           th:text="#{bai-dang.xoa}"></a>
+                        <a th:href="@{'/bai-dang/sua/' + ${bd.id}}" class="btn btn-sm btn-primary"
+                           th:text="#{bai-dang.sua}"></a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Form thêm/sửa bài đăng -->
+    <h2 class="text-primary mb-3" th:text="#{bai-dang.add.title}"></h2>
+    <div class="card shadow">
+        <div class="card-body">
+            <form th:action="@{/bai-dang/luu}" method="post" th:object="${baiDang}" class="row g-3">
+                <input type="hidden" th:field="*{id}"/>
+
+                <div class="col-md-6">
+                    <label class="form-label" th:text="#{bai-dang.tieuDe.label}"></label>
+                    <input type="text" class="form-control" th:field="*{tieuDe}"/>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label" th:text="#{bai-dang.moTa.label}"></label>
+                    <input type="text" class="form-control" th:field="*{moTa}"/>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label" th:text="#{bai-dang.danhMuc.label}"></label>
+                    <select class="form-select" th:field="*{danhMuc.id}">
+                        <option th:each="dm : ${dsDanhMuc}"
+                                th:value="${dm.id}"
+                                th:text="${dm.tenDanhMuc}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="col-md-6 d-flex align-items-center">
+                    <div class="form-check mt-4">
+                        <input class="form-check-input" type="checkbox" th:field="*{daDuyet}"/>
+                        <label class="form-check-label" th:text="#{bai-dang.daDuyet.label}"></label>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <button type="submit" class="btn btn-success" th:text="#{bai-dang.luu}"></button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+</div>
+
+<!-- Bootstrap JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{danhmuc.list.title}"></title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(to right, #e3f2fd, #ffffff);
+        }
+
+        h1 {
+            font-weight: 700;
+        }
+
+        .btn-home {
+            background-color: #6c757d;
+            color: #fff;
+        }
+
+        .btn-home:hover {
+            background-color: #5a6268;
+            color: #fff;
+        }
+
+        .card {
+            border-radius: 15px;
+        }
+
+        .table th {
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="text-primary" th:text="#{danhmuc.list.heading}"></h1>
+        <a href="/home" class="btn btn-home">🏠 Trang chủ</a>
+    </div>
+
+
+    <div class="mb-3">
+        <a href="/danh-muc/them" class="btn btn-success shadow-sm" th:text="#{danhmuc.list.add}"></a>
+    </div>
+
+    <div class="card shadow-lg border-0">
+        <div class="card-body">
+            <table class="table table-bordered table-hover align-middle">
+                <thead class="table-primary">
+                <tr>
+                    <th th:text="#{danhmuc.list.id}"></th>
+                    <th th:text="#{danhmuc.list.ma}"></th>
+                    <th th:text="#{danhmuc.list.ten}"></th>
+                    <th th:text="#{danhmuc.list.moTa}"></th>
+                    <th th:text="#{danhmuc.list.ngayTao}"></th>
+                    <th th:text="#{danhmuc.list.hanhDong}"></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="dm : ${dsDanhMuc}">
+                    <td th:text="${dm.id}"></td>
+                    <td th:text="${dm.maDanhMuc}"></td>
+                    <td th:text="${dm.tenDanhMuc}"></td>
+                    <td th:text="${dm.moTa}"></td>
+                    <td th:text="${dm.ngayTao}"></td>
+                    <td>
+                        <a th:href="@{'/danh-muc/sua/' + ${dm.id}}"
+                           class="btn btn-sm btn-outline-primary me-1"
+                           th:text="#{danhmuc.list.sua}"></a>
+
+                        <a th:href="@{'/danh-muc/xoa/' + ${dm.id}}"
+                           class="btn btn-sm btn-outline-danger"
+                           th:text="#{danhmuc.list.xoa}"></a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+</div>
+
+<!-- Bootstrap JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
